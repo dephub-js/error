@@ -1,5 +1,4 @@
-import { logger } from '@dephub/logger';
-
+/* eslint-disable no-console */
 import { DepHubError } from './error.ts';
 
 /**
@@ -22,22 +21,22 @@ import { DepHubError } from './error.ts';
  */
 export const logError = (error: unknown, context: string = 'Error'): void => {
   if (error instanceof DepHubError) {
-    logger.error(`${context}:`, error.toString());
+    console.error(`${context}:`, error.toString());
 
     if (error.details && Object.keys(error.details).length > 0) {
-      logger.log('Error details:', error.details);
+      console.log('Error details:', error.details);
     }
 
     if (error.stack) {
-      logger.log('Stack trace:', error.stack);
+      console.log('Stack trace:', error.stack);
     }
   } else {
     // Handle non-DepHubError instances
     const errorMessage = error instanceof Error ? error.message : String(error);
-    logger.error(`${context}:`, errorMessage);
+    console.error(`${context}:`, errorMessage);
 
     if (error instanceof Error && error.stack) {
-      logger.log('Stack trace:', error.stack);
+      console.log('Stack trace:', error.stack);
     }
   }
 };
